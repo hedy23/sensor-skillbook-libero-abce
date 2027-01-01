@@ -1,0 +1,85 @@
+{
+  "type": "object",
+  "properties": {
+    "op": {
+      "type": "string",
+      "enum": [
+        "move",
+        "observe",
+        "finish",
+        "give_up"
+      ]
+    },
+    "xyz_mm": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "number"
+      }
+    },
+    "yaw_deg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "pitch_deg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "grip": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "open",
+        "close",
+        "keep",
+        null
+      ]
+    },
+    "steps": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "sensors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "look_left",
+          "look_right",
+          "look_wrist",
+          "measure_depth",
+          "sense_heat",
+          "feel_contact",
+          "listen"
+        ]
+      }
+    },
+    "estimate": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "op",
+    "xyz_mm",
+    "yaw_deg",
+    "pitch_deg",
+    "grip",
+    "steps",
+    "sensors",
+    "estimate"
+  ]
+}

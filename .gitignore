@@ -1,0 +1,13 @@
+/work/
+/.env*
+/.venv/
+**/__pycache__/
+*.tmp
+*.pyc
+*.log
+*.zip
+*.7z
+*.npz
+*.sqlite*
+/releases/
+/render/
