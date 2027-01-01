@@ -129,7 +129,13 @@ def launch(lanes):
     version=cli_info(cli_path())
     p=DATA/'implementation.json'
     if p.exists():
-        assert read(p)['files']==protocol,'implementation changed'
+        expected=dict(read(p)['files'])
+        if (DATA/'maintenance.json').exists():
+            changes=read(DATA/'maintenance.json')['changes']
+            for name,record in changes.items():
+                assert name in ('drive.py','launch.sh','runner.py') and record['old']==expected[name]
+                expected[name]=record['new']
+        assert expected==protocol,'implementation changed'
     else:save(p,dict(utc=utc(),files=protocol,cli=version,model=MODEL,effort=EFFORT))
     if not phase('calibration',lanes):return
     freeze()

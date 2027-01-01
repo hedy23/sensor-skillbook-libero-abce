@@ -1,5 +1,5 @@
 """Host driver. A single stateless simulator connection and isolated model history per trial."""
-import os,sys,time,subprocess,json,threading,shutil,tempfile,hashlib,traceback
+import os,sys,time,subprocess,json,threading,shutil,tempfile,hashlib,traceback,contextlib
 from datetime import datetime,timezone
 from pathlib import Path
 from protocol import ROOT,WORK,read,save,digest,compact
@@ -60,7 +60,8 @@ def run(episode,update,stop,handle_reply,guard):
     assert read(start)['case']==case
     history=[];proc=None;s=None
     try:
-        with (folder/'sim.log').open('ab',buffering=0) as log,tempfile.TemporaryDirectory(prefix='skillbook-model-') as isolated:
+        with (folder/'sim.log').open('ab',buffering=0) as log,tempfile.TemporaryDirectory(prefix='skillbook-model-') as isolated,contextlib.ExitStack() as cleanup:
+            cleanup.callback(lambda:s.close() if s is not None else None)
             update(episode,0,0,'초기화')
             proc=sim(episode,log)
             while True:
@@ -103,7 +104,7 @@ def run(episode,update,stop,handle_reply,guard):
                 update(episode,v['rows_used'],i+1,'시뮬레이션' if action.get('op')=='move' else '관측·판정')
                 push(proc,action)
     finally:
-        if s:s.close()
+        if s and s.proc.poll() is None:s.close()
         if proc:
             try:proc.stdin.close()
             except (OSError,ValueError):pass

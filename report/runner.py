@@ -74,6 +74,12 @@ def roll(case,cfg,folder,scratch):
     stride=8 if m3 else 4
     counters={k:0 for k in CHANNELS};byte_count=0;rows=0
     with construct(case,cfg,raw) as e,(raw/'requests.jsonl').open('w',encoding='utf8') as log:
+        # Drop temporary XML/model allocations before the first observation.
+        # No scene, random number generator, simulator or model input is modified.
+        import gc,ctypes
+        gc.collect()
+        release=getattr(ctypes.CDLL(None),'malloc_trim',None)
+        if release:release(0)
         cam=calibration(e,t)
         data=e.b.mj_data if m3 else e.v.d
         def record():
