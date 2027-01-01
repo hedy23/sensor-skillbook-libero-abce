@@ -30,6 +30,20 @@ def enter(task):
         pid=os.getpid()
         (runtime/f'{pid}.json').write_text(json.dumps(dict(time=now,pid=pid,need=need)))
         print(f'Admission waited {now-begin:.2f}s, free including swap {room()} MiB',file=sys.stderr,flush=True)
+def boundary(ep):
+    # Let an older Windows host finish its active trials before a maintenance handoff.
+    # The gate precedes simulator creation and is scoped to one specific host process.
+    work=Path(os.environ['ROOT'])/'work'
+    gate=work/'handover.json'
+    if not gate.exists():return
+    command=json.loads(gate.read_text(encoding='utf-8-sig'))
+    if command['pid']!=json.loads((work/'host.json').read_text(encoding='utf-8-sig'))['pid']:return
+    (work/'standby'/f'{ep}.json').write_text(json.dumps(dict(pid=os.getpid(),host=command['pid'],time=time.time())))
+    while time.time()<command['until']:
+        if (work/'release-old-host').exists():sys.exit(75)
+        if not gate.exists():return
+        time.sleep(1)
 if __name__=='__main__':
+    if '--check' not in sys.argv:boundary(sys.argv[2])
     enter(sys.argv[2].split('-')[0])
     os.execv(sys.executable,[sys.executable,'-u',*sys.argv[1:]])

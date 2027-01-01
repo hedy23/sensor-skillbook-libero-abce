@@ -1,5 +1,7 @@
 # 설계, 채점 및 재현 방법
 
+[분석 계획](ANALYSIS.md) · [자료 사전](DATA.md) · [실행 키트](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.3.0)
+
 이 실험은 조원 [jhyeong687](https://github.com/jhyeong687)이 만든 [Sensor Skillbook Benchmarks](https://jhyeong687.github.io/sensor-skillbook-benchmarks/)를 참고하고 [Bench-Kit v5.3.0](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.3.0)의 시뮬레이터, 센서 인터페이스와 종료 판정을 사용했다. 이번 연구에서 추가한 부분은 모델 제어기, 짝지은 시작 조건, 기준 측정, 동작 한도 및 통계 분석이다.
 
 ## 1. 무엇을 비교하나

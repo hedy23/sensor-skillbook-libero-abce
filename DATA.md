@@ -1,0 +1,81 @@
+# 파일 안내와 한 시행 재생하기
+
+[실험 방법](METHODS.md) · [분석 계획](ANALYSIS.md) · [원본 묶음](https://github.com/hedy23/sensor-skillbook-libero-abce/releases)
+
+## 파일 이름 읽기
+
+예를 들어 `T3-P01-E`는 뒤쪽 그릇 옮기기, 기준 측정 첫 번째 시작 조건, E 방식이다. `T3-01-E`는 같은 과제의 본실험 첫 번째 조건이다. P가 붙은 조건은 본실험과 공유하지 않는다. 같은 단계·과제·시작 번호의 끝 글자를 A, B, C, E로 바꾸면 네 방식의 짝을 찾을 수 있다.
+
+단계 이름은 기준 측정 `calibration`, 본실험 `main`이다. 기준 측정에는 과제당 12회, 본실험에는 과제당 40회가 있다. 모델이 보지 못한 상태, 저장 전용 촉각과 촬영 카메라 자료는 사후 분석에만 사용한다.
+
+## 요약과 분석 파일
+
+단계가 완료되면 `docs/tables/<단계>/`에 공개한다. 표는 UTF-8 CSV다. 감각 전송량은 원시 배열 바이트 수다. 센서 파일과 비디오를 합친 디스크 사용량과 다르다.
+
+| 파일 | 단위와 용도 |
+| --- | --- |
+| `episodes.csv` | 1행이 한 시행이다. 초기 조건, 순번, 종료 이유, 제어 명령·관측·모델 호출 수, 토큰 및 원본 해시가 있다. |
+| `calls.csv` | 1행이 한 모델 응답이다. 관측 시점과 명령, 실제 실행 행 수, 모델이 방금 본 채널, 요청한 채널과 응답 시간을 구분한다. |
+| `native_actions.csv` | 1행이 시뮬레이터에 전송한 한 명령이다. Panda는 7차원, M3L은 3차원이며 뒤 네 열은 빈칸이다. |
+| `arm_summary.csv`, `task_summary.csv` | 방식별 집계와 과제·방식별 집계다. |
+| `cache.csv` | 전체, 첫 요청, 후속 요청, 캐시 적중량 0 및 양수인 요청의 지표다. |
+| `budgets.csv` | 기준 측정에서 얻은 과제별 중앙값, 성공한 관측 수, 방식별 구성, 반올림 후 한도와 시작 조건 제외 민감도다. |
+| `paired.csv`, `paired_scenes.csv` | 본실험의 네 한도에서 방식 간 짝비교와 주 비교 조건의 장면별 성패다. |
+| `sensitivity.csv` | 본실험 주 비교에서 과제 집합을 바꾼 뒤 남은 표본의 결과다. |
+| `audit.json` | 전체 개수와 집계, 시각, 짝지어진 조건 수를 기록한다. |
+| `archives.csv` | 공개한 분할 ZIP의 파일명, SHA-256, 바이트 수와 포함된 시행 목록이다. |
+
+`n`은 시행표에서 실제 제어 행 수, 집계표에서 표본 수를 뜻한다. `rows`는 초기화·정지 관측·완료까지 포함한 키트 요청 수다. `turns`는 모델 응답 수, `moves`는 한 목표를 향하는 유효한 이동 요청 수, `observe`는 정지 중의 단독 센서 요청 수다. 첫 관측은 로봇이 움직이기 전의 0행이다.
+
+`success`는 해당 단계의 최대 한도 안에서 완료 선언과 키트 판정을 모두 통과했는지 나타낸다. 본실험의 `success_0.8`, `success_1.0`, `success_1.25`, `success_1.5`는 동일 시행에 대한 누적 지표다. `limit_*` 열은 과제별 공통 상한이다. 기준 측정에는 `max_rows` 한 개만 사용한다. 내부 호환용 JSON의 기준 측정 `caps` 및 `wins` 배열에는 같은 값이 반복돼 있으므로 한 번만 센다.
+
+`input_tokens`는 캐시를 포함한 전체 입력이다. `uncached_input_tokens`는 일반 입력, `cached_input_tokens`는 재사용한 입력이다. `output_tokens`에 추론 토큰 수가 포함된다. `model_s`는 모델 호출별 시간을 합친 값이다. `elapsed_s`는 해당 시행이 처음 예약된 때부터 저장될 때까지의 경과 시간으로 환경 생성, 메모리 대기, 호스트 교체 대기와 영상 저장을 포함할 수 있다. `context_restarts`는 첫 응답 이후 새 모델 대화 블록이 시작된 횟수다. `stop=finish`도 물리 판정이 실패하면 성공이 아니다.
+
+## 원본 압축파일
+
+각 ZIP은 따로 풀 수 있다. 같은 과제가 여러 묶음에 걸쳐 있다면 필요한 시작 번호가 있는 ZIP을 `archives.csv`의 `ids`에서 찾는다. 전체 재현에는 같은 단계의 모든 ZIP이 필요하다. 중첩 ZIP을 직접 열거나 Python으로 읽는다. 파일은 단일 시행별로 다음 구조를 갖는다.
+
+```text
+work/
+  runs/<ID>/
+    started.json
+    summary.json
+    raw.zip
+    replay.mp4
+    turns/0000.json
+    inputs/0000_look_left.png
+  manifests/<묶음>.zip.json
+```
+
+- `started.json`과 `summary.json`에는 배정 조건, 시각, 집계 및 확인용 해시가 있다. 판정 실험군과 과제 이름 외에 로컬 계정이나 서비스 인증 정보는 내보내지 않는다.
+- `turns/`는 모델이 받은 관측과 요청별 계량 기록, 실제 행동 JSON이다. 파일 번호는 0부터, 공개 CSV의 응답 번호는 1부터 시작한다. `inputs/`는 해당 관측에 첨부한 PNG 원본이다. 첫 요청에는 공통 지시문이 들어가며 다음 요청부터 새 관측을 보낸다. 대화에 포함되지 않은 내부 추론은 공개 데이터에 없다.
+- `raw.zip/requests.jsonl`은 모든 네이티브 요청과 키트 응답을 담는다. `request.actions` 배열은 한 행씩이다. `response.file`이 가리키는 `observation_*.npz`는 실제로 그때 전달된 센서 배열이다. 감각이 없는 응답에는 이 파일이 없다.
+- `raw.zip/physics.npz`에는 초기 상태부터 각 행까지 관절 상태, 속도와 구동기 제어값이 있다. `widths` 순서로 `qpos_qvel_ctrl`을 분할한다. 물리 엔진의 모든 내부 변수를 담은 단독 체크포인트는 아니다. 재생은 키트와 저장한 시작 조건·명령을 사용한다.
+- `raw.zip/contact-raw.npz`에는 양쪽 패드의 500Hz 힘 배열과 시점이 있다. Panda의 `contact-solver.npz`에는 접촉 제약 정보가, `terminal.json`에는 최종 판정이 추가된다. M3L의 판정은 마지막 응답에 있다.
+- `replay.mp4`는 시작 상태와 종료 상태를 포함한 기록용 외부 영상이다. Panda는 4행, M3L은 8행 간격이다. 끝 화면을 약 1초 더 유지했다. 모델에 주지 않은 화면이 포함되며, 촉각·소리의 시간 분석에는 원본 배열의 시각을 사용한다.
+
+기준 측정과 본실험의 ZIP을 섞지 않도록 해시를 확인한 다음 저장소 루트의 `work` 아래로 푼다. 다음 예시는 첫 번째 T3 기준 측정 묶음에 해당한다. `releases` 아래에 필요한 파일을 내려받은 경우다.
+
+```bash
+mkdir -p work
+(cd releases && grep 'calibration-T3-01.zip$' calibration-SHA256SUMS.txt | sha256sum -c -)
+unzip -q releases/calibration-T3-01.zip -d work
+bash report/replay.sh T3-P01-E
+```
+
+재생에는 [키트 설치](METHODS.md)가 필요하다. 모델을 호출하지 않는다. 새 환경에서 처음부터 저장한 명령을 실행하고 모든 제어 경계의 물리 상태, 요청별 채널 배열, 최종 성공 여부를 대조한다. 환경, 렌더러와 버전이 다르면 픽셀 단위 비교가 실패할 수 있다.
+
+## 결과 페이지 다시 만들기
+
+Python 3.12, NumPy, Tk를 사용할 수 있는 호스트에서 저장소 루트로 이동한다. 원본 전체를 풀었다면 아래 순서대로 실행한다. 로컬에서 일부 기록만 읽어 볼 때는 `verify.py`에서 `--strict`를 빼고 `export.py --partial`을 사용한다. 각 단계의 복원 자료는 기존 그래프와 CSV에 덮어쓰므로 별도의 작업 사본이 편리하다.
+
+```bash
+python -B -m unittest discover -s tests
+python -B report/verify.py --strict
+python -B report/verify.py --main --strict
+python -B report/export.py
+python -B report/gallery.py "$S_HOME/Bench-Kit"
+python -B report/preview.py
+```
+
+웹 페이지는 [로컬 미리보기](http://127.0.0.1:8816/)에서 확인한다. 보고서의 실제 관측 예시는 각 과제 첫 번째 A 시행에서 뽑는다. 초기 시점 이후 전체 7종을 받은 모델 응답 직전 중 한쪽 패드 합력의 최댓값이 가장 큰 구간을 사용한다. 동률은 앞선 시점을 쓴다. 각 시행의 성공 또는 실패는 예시 선택에 사용하지 않는다.

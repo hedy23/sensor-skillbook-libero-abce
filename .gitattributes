@@ -4,5 +4,6 @@
 *.jpg binary
 *.webp binary
 *.csv -text
+data/*.json -text
 *.npz binary
 *.zip binary

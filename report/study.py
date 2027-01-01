@@ -131,7 +131,9 @@ def launch(lanes):
     if p.exists():
         expected=dict(read(p)['files'])
         if (DATA/'maintenance.json').exists():
-            changes=read(DATA/'maintenance.json')['changes']
+            checks=read(DATA/'maintenance.json')
+            assert checks['admission']==digest(REPORT/'admit.py')
+            changes=checks['changes']
             for name,record in changes.items():
                 assert name in ('drive.py','launch.sh','runner.py') and record['old']==expected[name]
                 expected[name]=record['new']
@@ -139,6 +141,7 @@ def launch(lanes):
     else:save(p,dict(utc=utc(),files=protocol,cli=version,model=MODEL,effort=EFFORT))
     if not phase('calibration',lanes):return
     freeze()
+    save(WORK/'calibration-complete.json',{'finished_utc':utc(),'main_sha256':digest(DATA/'main.json')})
     if not phase('main',lanes):return
     tick(dict(state='packing',detail='기준 측정 216회와 본실험 720회 완료 · 기록 대조 및 공개 준비'))
 
