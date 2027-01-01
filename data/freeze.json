@@ -1,0 +1,7 @@
+{
+  "calibration_episodes": 216,
+  "calibration_last_finished_utc": "2027-01-01T20:28:45.614399+00:00",
+  "limits_sealed_utc": "2027-01-01T20:28:48.114425+00:00",
+  "main_first_request_utc": "2027-01-01T20:29:03.604276+00:00",
+  "main_sha256": "326d2f77e93484856bd46fa8e634b994f2edd7f12236c5710bf51e38cf3103aa"
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10262c">
+<meta name="description" content="18개 조작 과제에서 같은 로봇팔이 센서를 받는 네 가지 방식을 비교합니다. 같은 장면의 영상과 응답 기록, 센서 비용, 성공률을 확인할 수 있습니다.">
+<link rel="canonical" href="https://hedy23.github.io/sensor-skillbook-libero-abce/">
+<title>로봇팔의 센서 선택과 동작 한도 · Sensor Skillbook</title>
+<link rel="stylesheet" href="style.css">
+<script src="study.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#summary">결과로 이동</a>
+<header class="mast"><div class="wrap nav">
+<a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 35h17M9 34v-6L4 17l9-11h9l9 10v6M14 28l-2-10 6-6 8 7M25 24l-3 5 4 4M35 24l3 5-4 4"/><circle cx="10" cy="16" r="3"/></g></svg>Sensor Skillbook</a>
+<nav><a href="#summary">결과</a><a href="#tasks">18개 과제</a><a href="#compare">영상 비교</a><a href="#cost">관측 비용</a><a href="#resources">자료</a></nav>
+<a class="git" href="https://github.com/hedy23/sensor-skillbook-libero-abce">GitHub ↗</a>
+</div></header>
+<main id="home">
+<section class="hero"><div class="wrap heroInner">
+<div><div class="kicker"><i></i> ROBOT MANIPULATION &nbsp; / &nbsp; MUJOCO</div>
+<h1>로봇팔은 언제<br>센서를 써야 할까?</h1>
+<p>센서 7종을 매번 받는 방식부터 필요할 때만 골라 받는 방식까지, 같은 시작 조건에서 네 방식이 몇 번의 동작으로 과제를 마치는지 비교합니다.</p>
+<div class="heroLinks"><a class="primary" href="#compare">같은 장면 비교하기 <span>↓</span></a><a href="https://github.com/hedy23/sensor-skillbook-libero-abce/blob/main/METHODS.md">실험 방법 ↗</a></div>
+</div>
+<figure id="showcase"><div class="sceneFrame">
+<video id="cover" playsinline muted loop preload="metadata" aria-label="저장된 시뮬레이션 예시"></video>
+<div id="sceneTag"></div><button id="coverPlay" aria-label="시범 영상 재생">▶</button>
+</div><figcaption><span id="coverLabel"></span><span id="coverRight"></span></figcaption></figure>
+</div></section>
+<div class="wrap subbar"><div id="phases" class="toggle" aria-label="측정 단계"></div><span id="note"></span></div>
+<div id="loading" class="wrap" role="status">기록을 읽고 있습니다.</div>
+<div id="content" hidden>
+<section class="wrap section" id="summary">
+<div class="barTitle"><div><div class="eyebrow">01 &nbsp; / &nbsp; 성공률</div><h2 id="resultTitle"></h2></div><div id="budgets" class="toggle" aria-label="제어 명령 한도"></div></div>
+<p id="budgetNote" class="lead"></p>
+<div class="summaryFrame"><div class="total"><small id="scoreLabel"></small><strong id="rate"></strong><div id="winCount"></div><div class="keynotes" id="counts"></div></div>
+<div class="bars" id="arms"></div></div>
+<p class="dim" id="primaryNote"></p>
+<details id="pairPanel"><summary>같은 시작 조건에서 어느 방식이 더 자주 성공했을까?</summary><div id="pairResults"></div></details>
+</section>
+<section id="tasks" class="section wrap">
+<div class="barTitle"><div><div class="eyebrow">02 &nbsp; / &nbsp; 과제별 결과</div><h2>18개 과제의 동작 한도</h2></div><label class="selectWrap">분류<select id="category"></select></label></div>
+<p class="lead" id="taskIntro"></p><p class="dim">과제 이름을 선택하면 아래에서 해당 장면의 영상을 비교할 수 있습니다.</p>
+<div class="tableWrap"><table class="matrix"><thead id="matrixHead"></thead><tbody id="matrix"></tbody></table></div>
+<p class="dim" id="taskInfo"></p>
+</section>
+<section class="cinema" id="compare"><div class="wrap">
+<div class="eyebrow">03 &nbsp; / &nbsp; 시뮬레이션</div>
+<h2>같은 시작 조건, 네 가지 관측 방식</h2>
+<p class="lead" id="videoHint"></p>
+<div class="controls"><label>과제<select id="sceneTask"></select></label><label>시작 조건<select id="rep"></select></label>
+<button class="quiet" id="previous" aria-label="이전 시작 조건">←</button><button class="quiet" id="next" aria-label="다음 시작 조건">→</button>
+<div class="spacer"></div><button class="quiet" id="share">장면 링크 복사</button></div>
+<div id="players"></div>
+<div class="transport">
+<button id="play" class="bright">함께 재생</button><button id="reset" class="quiet" aria-label="처음부터">↺</button>
+<div class="scrub"><input id="time" type="range" min="0" max="200" value="0" aria-label="제어 명령 시점"><i id="cut"></i></div>
+<output id="readout"></output><select id="speed" aria-label="재생 속도"><option value=".5">0.5배속</option><option value="1" selected>1배속</option><option value="2">2배속</option></select>
+</div>
+<div class="sceneNotes"><span id="clockHint"></span><span id="status" role="status"></span></div>
+<div class="inspector">
+<div class="traceHead"><div><span class="eyebrow">명령과 감각</span><h3 id="traceTitle">상세 기록</h3></div><div class="toggle" id="selectArm" aria-label="상세 기록 선택"></div></div>
+<p id="instruction"></p>
+<div id="stats"></div>
+<div id="verdict" hidden></div>
+<div class="traces"><div><div id="traceLabel">손끝 합력의 구간 최대값 · N</div><div id="graph"></div>
+<div class="legend"><span>왼쪽</span><span>오른쪽</span><span>선택 시점</span></div></div><div id="detail"></div></div>
+<p class="dim">그래프는 기록용 센서의 전체 물리 이력입니다. 모델이 실제로 읽은 센서는 오른쪽의 각 응답과 아래 기록에 따로 표시합니다.</p>
+<details id="eventPanel"><summary>모든 모델 응답과 관측 펼치기</summary><div class="tableWrap"><table><thead><tr><th>응답</th><th>시점</th><th>명령</th><th>실행</th><th>보고 결정한 센서</th><th>입력</th><th>캐시</th><th>초</th></tr></thead><tbody id="events"></tbody></table></div></details>
+</div>
+<p class="fine">영상은 사람의 검토를 위해 별도 기록한 외부 화면입니다. 시작과 마지막 상태를 포함해 Panda는 4행, 핀 삽입은 8행 간격으로 표시합니다. 재생 중 각 영상은 자기 종료 시점에서 멈춥니다.</p>
+<p class="heroLinks"><a class="primary" id="example" href="sensors.html">첫 번째 A 시행의 센서 7종 살펴보기 <span>↗</span></a></p>
+</div></section>
+<section class="wrap section" id="cost">
+<div class="eyebrow">04 &nbsp; / &nbsp; 관측 비용</div>
+<h2>동작과 센서 요청을 구분해서 보기</h2>
+<p class="lead">제어 명령 한 행은 로봇을 움직이거나 붙잡고 기다리는 한 주기입니다. 센서만 요청하면 이 수는 늘지 않습니다. 아래 평균은 실패한 시행도 포함합니다.</p>
+<div class="tableWrap"><table><thead><tr><th>방식</th><th>동작</th><th>모델 응답</th><th>개별 관측</th><th>원시 센서</th><th>입력 토큰</th><th>출력 토큰</th><th>응답 시간 합</th></tr></thead><tbody id="costTable"></tbody></table></div>
+<div class="cachePanel"><div><h3>반복 입력은 얼마나 재사용됐을까?</h3>
+<p id="cacheText"></p><div id="cacheLegend"><span>캐시 입력</span><span>일반 입력</span></div><div id="cacheChart"></div></div>
+<div class="calculator"><h3>입력 비용 가정 바꿔 보기</h3>
+<p>일반 입력 단가를 100으로 두고 캐시 입력의 상대 단가를 조절하세요. 관측된 토큰 수를 그대로 둔 계량 예시입니다.</p>
+<label for="price">캐시 입력의 상대 단가 <output id="priceOut"></output></label>
+<input type="range" min="0" max="100" step="1" id="price" value="5"><strong id="savings"></strong>
+<p class="dim">별도 청구액, 속도 개선 또는 캐시를 끈 실험의 결과를 뜻하지 않습니다. 출력 토큰은 계산에서 제외합니다.</p></div></div>
+<p class="dim">A와 B는 시뮬레이터가 매 행 전달한 원본을 모두 저장합니다. 모델이 보는 영상·수치는 목표 자세를 향한 이동이 끝났을 때의 최신 관측입니다. 응답 시간은 모델 요청별 경과 시간의 합으로, 병렬 실행의 실제 대기 시간과 다릅니다.</p>
+</section>
+<section class="wrap section" id="resources"><div class="eyebrow">05 &nbsp; / &nbsp; 재현 자료</div>
+<h2>실험 기록 내려받기</h2><div id="downloads"></div>
+<div class="method"><h3>출처와 해석 범위</h3>
+<p>조원 <a href="https://github.com/jhyeong687">jhyeong687</a>이 만든 <a href="https://jhyeong687.github.io/sensor-skillbook-benchmarks/">Sensor Skillbook Benchmarks</a>를 참고해 <a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.3.0">Bench-Kit v5.3.0</a>의 시뮬레이터와 센서, 종료 판정을 사용했습니다.</p>
+<p>LIBERO에서 고른 15개 과제에 온도 대조, 가상 실험대, 정밀 삽입을 더했습니다. 이 결과를 LIBERO 전체의 공식 점수나 실물 로봇의 성능으로 해석하기는 어렵습니다.</p>
+<p>네 방식은 GPT-6.3 Astra Ultra와 같은 제어기를 사용합니다. 동일 과제의 시작 조건과 동작 한도는 공유하고 대화 이력은 시행별로 분리했습니다.</p></div>
+</section></div></main>
+<footer><div class="wrap"><b>Sensor Skillbook &nbsp; / &nbsp; ABCE</b><a href="https://hedy23.github.io/so101-keypose-sensing-hard/">이전 SO-101 실험 ↗</a><a href="#home">위로 ↑</a></div></footer>
+</body></html>

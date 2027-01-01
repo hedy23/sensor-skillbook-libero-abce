@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10262c">
+<title>한 시점의 센서 7종 · Sensor Skillbook</title>
+<link rel="stylesheet" href="style.css">
+<script src="sensors.js" defer></script>
+<style>
+#sensorTop{background:#10262c;color:#f2faf5;padding:44px 0 46px}#sensorTop h1{font-size:clamp(32px,4.1vw,52px);margin:5px 0 17px}#sensorTop p{max-width:820px;color:#c5dad7}#sensorTop .eyebrow{color:var(--lime)}.choosers{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0;align-items:center}.choosers label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:bold}.choosers a{margin-left:auto;color:#046858;font-weight:700}
+#sampleHead{padding:24px 0 8px;border-top:1px solid var(--line)}#sampleHead h2{font-size:27px}#sampleHead p{color:var(--muted);margin-top:10px}.pictures{margin:16px 0 42px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.pictures article{grid-column:span 2;border-radius:14px;background:white;padding:20px;min-width:0;border:1px solid var(--line)}.pictures article:first-child{grid-column:span 4}.pictures article:nth-child(n+6){grid-column:span 3}.pictures h3{font-size:18px;display:flex;gap:10px;align-items:center;margin-bottom:14px}.pictures h3 b{border-radius:6px;color:white;background:var(--green);font:700 12px ui-monospace,monospace;padding:6px 8px}.pictures p,.pictures li{font-size:14px;color:var(--muted);margin:10px 0 0}.pictures img{display:block;width:100%;height:245px;background:#112531;object-fit:contain;border-radius:8px}.pictures article:first-child img,.pictures article:nth-child(2) img{height:320px}.pictures strong{display:block;margin-top:15px;font-size:17px}.pictures audio{width:100%;height:42px;margin-top:16px}#dots{display:flex;gap:12px;justify-content:center}#dots svg{background:#112b31;border-radius:10px;width:46%;max-height:213px}#wave svg{display:block;width:100%;height:140px;background:#e7f2ee;border-radius:8px}#sensorsNote{margin:0 0 50px;padding-top:22px;border-top:1px solid var(--line)}#sensorsNote p{margin:10px 0;color:var(--muted)}#sensorsNote a{text-decoration:underline}.loading{padding:30px 0}.brand strong{font-size:13px;letter-spacing:0;color:var(--lime)}
+@media(max-width:850px){.pictures article,.pictures article:nth-child(n+6){grid-column:span 3}.pictures article:first-child{grid-column:span 6}.pictures article:nth-child(2) img{height:245px}.choosers a{margin-left:0}}@media(max-width:600px){.pictures{display:flex;flex-direction:column;gap:14px}.pictures article:first-child img{height:auto;min-height:155px}.pictures article{padding:17px}.choosers label{max-width:100%;white-space:nowrap}.choosers select{min-width:0;max-width:86vw}.brand strong{display:none}.nav .git{font-size:12px}.nav{min-height:55px}#sensorTop{padding:33px 0}#sampleHead h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap nav"><a class="brand" href="./">Sensor Skillbook <strong> / 관측 기록</strong></a><a class="git" id="back" href="./#compare">영상으로 돌아가기 ↗</a></div></header>
+<main>
+<section id="sensorTop"><div class="wrap">
+<div class="eyebrow">SENSOR RECORDS &nbsp; / &nbsp; A</div><h1>한 시점의 센서 7종</h1>
+<p>각 과제에서 A 방식의 첫 번째 시작 조건을 열어 봅니다. 초기 상태 이후 모델이 실제로 받은 관측 중 한쪽 손끝의 최대 합력이 가장 컸던 구간을 골랐습니다. 성공 여부와 상관없이 같은 기준을 적용했습니다.</p>
+</div></section>
+<div class="wrap">
+<div id="loading" class="loading" role="status">관측을 읽는 중입니다.</div>
+<div id="observations" hidden>
+<div class="choosers"><label>단계<select id="samplePhase"></select></label><label>과제<select id="sampleTask"></select></label><a id="watch" href="./#compare">해당 시행과 세 방식 비교하기 ↗</a></div>
+<div id="sampleHead"></div>
+<div class="pictures">
+<article><h3><b>01</b>첫 번째 외부 카메라</h3><img id="look_left" alt="첫 외부 영상과 좌표 격자"><strong id="plane"></strong><p>왼쪽은 장면이고 오른쪽은 같은 영상 위에 가상의 평면을 겹친 모습입니다. 좌표는 cm 단위이며 실제 물체의 높이에 따라 오차가 생길 수 있습니다.</p></article>
+<article><h3><b>02</b>두 번째 외부 카메라</h3><img id="look_right" alt="두 번째 시점에서 본 같은 장면"><p>다른 시점에서 그리퍼와 목표물의 간격이나 가려진 부분을 볼 수 있습니다.</p></article>
+<article><h3><b>03</b>손목 카메라</h3><img id="look_wrist" alt="손목 카메라에서 본 물체와 손끝"><strong id="gap"></strong><p>그리퍼에 연결된 카메라에서 본 위치입니다. 손가락 사이 거리 수치는 로봇의 고유 상태에서 읽습니다.</p></article>
+<article><h3><b>04</b>손목 깊이</h3><img id="measure_depth" alt="손목 깊이 명암 영상"><strong id="depth"></strong><p>가까울수록 밝습니다. 검은 영역은 유효한 거리를 얻지 못한 부분입니다. 거리 값은 유효한 픽셀의 중앙값입니다.</p></article>
+<article><h3><b>05</b>열화상</h3><img id="sense_heat" alt="32열 24행의 합성 열화상"><strong id="degrees"></strong><p id="age"></p><p>센서에 보이는 표면의 겉보기 온도입니다. 일반 LIBERO와 핀 삽입에서는 목표를 알려 주는 온도 신호가 없습니다.</p></article>
+<article><h3><b>06</b>양쪽 손끝 촉각</h3><div id="dots"></div><strong id="pad"></strong><p id="when"></p><p>한쪽 패드에 77개 측정점이 있습니다. 점이 크고 밝을수록 해당 지점의 힘이 큽니다. 합력은 각 축의 값을 먼저 더한 뒤 구한 벡터의 크기입니다. 손가락끼리의 접촉도 포함합니다.</p></article>
+<article><h3><b>07</b>접촉음</h3><div id="wave"></div><audio id="listen" controls preload="none"></audio><strong id="peak"></strong><p>키트가 만든 최근 0.25초 길이의 단일 채널 합성음입니다. 신호가 0이면 소리가 들리지 않습니다. 그래프는 100표본씩 묶어 절댓값의 최댓값을 표시합니다.</p></article>
+</div>
+<div id="sensorsNote"><h3>모델이 읽은 정보와 기록용 원본</h3>
+<p>위의 이미지 5장은 모델에 실제로 첨부한 파일입니다. 촉각과 소리는 수치 요약을 전달했습니다. 여기서는 저장한 원본을 이용해 손끝의 힘 분포와 소리 파형도 보여줍니다. 각 센서의 갱신 시점은 다를 수 있습니다.</p>
+<p>조원 jhyeong687의 <a href="https://jhyeong687.github.io/sensor-skillbook-benchmarks/">Sensor Skillbook Benchmarks</a>와 <a href="https://github.com/Jingyi-Z/paxini-sdk">77점 배치 자료</a>를 사용했습니다.</p></div>
+</div></div>
+</main>
+</body></html>

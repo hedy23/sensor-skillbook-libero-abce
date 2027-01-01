@@ -11,6 +11,14 @@
       "exact": true
     },
     {
+      "id": "lab-P01-E",
+      "native_commands": 205,
+      "physics_snapshots": 206,
+      "channel_arrays": 87,
+      "success": 0,
+      "exact": true
+    },
+    {
       "id": "M3L-P01-C",
       "native_commands": 56,
       "physics_snapshots": 57,

@@ -149,6 +149,11 @@ def check(partial=False,assetdir=None):
     pilot=check_phase('calibration',datasets['calibration'],partial,assetdir)
     if not partial:
         main=obj(ROOT/'data/main.json')
+        timing=obj(ROOT/'data/freeze.json')
+        assert len(pilot)==timing['calibration_episodes']
+        assert sha(ROOT/'data/main.json')==timing['main_sha256']
+        assert max(x['finished'] for x in pilot.values())==timing['calibration_last_finished_utc']
+        assert timing['calibration_last_finished_utc']<=timing['limits_sealed_utc']<timing['main_first_request_utc']
         assert base['plan']==main['plan']
         check_limits(pilot,base,main)
     if 'main' in datasets:
@@ -156,6 +161,7 @@ def check(partial=False,assetdir=None):
         assert not set(pilot).intersection(observed)
         if not partial:
             assert max(x['finished'] for x in pilot.values())<min(x['started'] for x in observed.values())
+            assert min(c['started'] for c in csvrows(SITE/'tables/main/calls.csv'))==timing['main_first_request_utc']
     if not partial:
         expected=set().union(*(set(x['id'] for x in d['runs']) for d in datasets.values()))
         assert expected=={f.stem for f in (SITE/'films').glob('*.mp4')}=={f.stem for f in (SITE/'traces').glob('*.json')}
