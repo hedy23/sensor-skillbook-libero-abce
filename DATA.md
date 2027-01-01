@@ -19,7 +19,12 @@
 | `native_actions.csv` | 1행이 시뮬레이터에 전송한 한 명령이다. Panda는 7차원, M3L은 3차원이며 뒤 네 열은 빈칸이다. |
 | `arm_summary.csv`, `task_summary.csv` | 방식별 집계와 과제·방식별 집계다. |
 | `cache.csv` | 전체, 첫 요청, 후속 요청, 캐시 적중량 0 및 양수인 요청의 지표다. |
-| `budgets.csv` | 기준 측정에서 얻은 과제별 중앙값, 성공한 관측 수, 방식별 구성, 반올림 후 한도와 시작 조건 제외 민감도다. |
+| `budgets.csv` | 기준 측정에서 얻은 과제별 중앙값, 성공한 시행 수, 방식별 구성, 올림 후 한도와 시작 조건 제외 민감도다. |
+| `outcomes.csv` | 종료 유형, 동작 수, 모델 측 관측과 시뮬레이터 측 관측 건수를 함께 묶었다. |
+| `sensor_use.csv` | 방식·센서별로 반환한 횟수와 새로 입력한 횟수, 해당 시행 수를 구분한다. |
+| `lab.csv` | 실험대에서 가열 종료 회차, 확인 누름, 힘과 장착 조건 등을 구분해 저장한다. |
+| `lab_force.csv` | 500Hz 원본으로 다시 계산한 200ms 평균 힘의 최댓값과 12 N 최초 초과 시점, 그리퍼 제어값이다. |
+| `media.csv`, `archives.csv` | 공개한 영상의 프레임 수·재생 시간·해시와 배포 ZIP의 파일명·크기·해시·포함 시행 목록이다. |
 | `paired.csv`, `paired_scenes.csv` | 본실험의 네 한도에서 방식 간 짝비교와 주 비교 조건의 장면별 성패다. |
 | `sensitivity.csv` | 본실험 주 비교에서 과제 집합을 바꾼 뒤 남은 표본의 결과다. |
 | `audit.json` | 전체 개수와 집계, 시각, 짝지어진 조건 수를 기록한다. |
@@ -67,6 +72,18 @@ bash report/replay.sh T3-P01-E
 
 [별도로 재생한 표본](data/replay-checks.json)에는 각 관측 방식의 예와 원래 실패한 시행도 포함한다. `native_commands`는 실행한 제어 명령 수, `physics_snapshots`는 초기 상태와 모든 제어 경계의 수, `channel_arrays`는 실제 반환된 개별 센서 배열의 수다. `exact`는 저장한 값과 재생한 값의 일치 여부이고, `success`는 해당 과제의 성공 여부다. 이 재생은 실험 횟수에서 제외했다.
 
+## 종료와 관측에 관한 추가 분석
+
+기준 측정 초기에 실험대 과제에서 추정은 맞아도 힘 조건을 통과하지 못하는 예가 있어 기술 통계를 추가했다. 주 지표 및 기존 판정은 그대로 유지했다.
+
+- `outcomes.csv`의 `within_limit`은 기준 측정 자체의 성공 또는 본실험 1.25배 이내 성공이다. `later_success`는 1.25배를 넘긴 뒤 1.5배 안에서 성공한 경우다. `finish_failed_at_cap`과 `finish_failed_before_cap`은 실제 실행 상한까지 간 경우와 그보다 일찍 완료를 선언해 실패한 경우다. 남은 한도가 성공을 보장하지는 않는다. 포기와 연속 명령 오류는 별개다.
+- 한 시점에 센서 4종을 반환하면 `sensor_packets`를 4건으로 센다. `shown_packets`는 한 모델 입력에 새로 제시한 채널을 합한 수다. 예전 대화에 포함된 과거 관측은 거듭 세지 않는다. `shown_kinds`는 한 시행에서 새로 제시한 적이 있는 채널 종류 수다. `sensor_use.csv`의 `shown`에는 모델을 위한 이미지와 수치 요약이 모두 들어간다. 실제 추론에 얼마나 영향을 줬는지는 알 수 없다.
+- `lab.csv`의 `expected`는 마지막 가열 회차, `estimate`는 모델의 보고값이다. `exact`는 둘이 같은지 나타낸다. `endpoint_ok`는 보고가 맞고 확인 누름까지 한 번 더 했을 때 1이다. `peak_200ms_N`은 키트에서 두 패드 중 큰 수직 하중의 200ms 이동평균이 기록한 최댓값이다. 키트는 반올림 전에 12 N 이하인지 판정해 `sustained_ok`에 쓴다. 성공에는 올바른 시료의 장착·잠금과 버튼 해제, 무효 누름이 없다는 조건 등도 필요하다. 여러 조건이 동시에 실패할 수 있다.
+
+센서 수신 방식과 관계없이 전체 촉각 기록에서 초기 시점을 제외하고 5개 틱마다 각 패드의 77점 수직 하중을 합산했다. 두 합 중 큰 값으로 100Hz 시계열을 만든 다음 직전 20개 표본의 합을 20으로 나눈다. 첫 20개 이전은 비어 있는 자리를 0으로 둔다. `first_above_12_row`는 최초 초과를 포함한 제어 행이다. `before_ready`는 키트의 첫 준비 시각과 최초 초과 시각이 모두 있을 때만 계산한다. `gripper_segments`의 각 쌍은 그리퍼 명령값과 연속 유지 행 수다.
+
+키트의 `lab_321_0` 참조 기록에서 마지막 제어 축은 −1, +1, 0을 모두 사용한다. 전체 514행 중 명령값 0은 105행이다. 여기서 사용한 공통 제어기는 `keep`이 주어지면 직전 열기 또는 닫기 명령을 다시 보낸다. 실험대에서 힘 초과가 나타나는 원인으로 이 차이를 검토할 수 있다. 다른 제어기로 같은 시행을 반복하지 않았으므로 원인을 단정할 수 없다.
+
 ## 결과 페이지 다시 만들기
 
 결과 파일이 공개된 뒤에는 Python 3.11 이상에서 `python -B report/check_public.py`를 실행한다. 별도 패키지나 모델 계정 없이 CSV에서 입력 이미지 수와 응답 수, 동작 수, 시작 조건별 성패, 한도, 성공률과 캐시 비율을 다시 계산해 페이지 자료와 대조한다. 동영상의 SHA-256도 확인한다. ZIP을 모두 내려받았다면 `--archives releases`로 묶음별 해시를 확인할 수 있다. `python -B report/figures.py`는 이 검사를 통과하면 결과 표를 사용해 README 도표를 다시 그린다. 원본 시뮬레이션까지 점검할 때는 아래 절차를 사용한다.
@@ -79,6 +96,8 @@ python -B report/verify.py --strict
 python -B report/verify.py --main --strict
 python -B report/export.py
 python -B report/gallery.py "$S_HOME/Bench-Kit"
+python -B report/diagnostics.py
+python -B report/force_audit.py --kit "$S_HOME/Bench-Kit"
 python -B report/preview.py
 ```
 
