@@ -47,15 +47,17 @@ def gallery(kit):
     assert layout.shape==(77,2)
     dest=ROOT/'docs/signals';dest.mkdir(exist_ok=True,parents=True)
     res=dict(layout=layout.tolist(),tasks=TASKS,datasets={})
-    for phase in ('calibration','main'):
+    for phase,dataset in read(ROOT/'docs/study.json')['datasets'].items():
         p=DATA/(phase+'.json')
-        if not p.exists():continue
+        ids={r['id'] for r in dataset['runs']}
         group={}
         for c in read(p)['plan']:
             if c['arm']!='A' or c['rep']!=1:continue
             folder=WORK/'runs'/c['id']
-            if (ROOT/'docs/traces'/(c['id']+'.json')).exists():
+            if c['id'] in ids:
+                assert (ROOT/'docs/traces'/(c['id']+'.json')).is_file()
                 group[c['task']]=export_one(folder,dest)
+        if dataset['summary']['complete']:assert set(group)==set(TASKS)
         if group:res['datasets'][phase]=group
         print(phase,len(group))
     save(dest/'gallery.json',res)

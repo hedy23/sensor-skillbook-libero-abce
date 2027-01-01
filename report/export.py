@@ -155,9 +155,10 @@ def assemble(phase,partial=False,restore=False):
     save(root/'audit.json',overview)
     return dict(summary=overview,runs=[public_data(r) for r in rows],config=cfg['tasks'])
 
-def build(partial=False,restore=False):
+def build(partial=False,restore=False,calibration_only=False):
     payload={'tasks':TASKS,'multipliers':MULT,'channels':CHANNELS,'datasets':{}}
-    for phase in ['calibration','main']:
+    phases=['calibration'] if calibration_only else ['calibration','main']
+    for phase in phases:
         if not (DATA/(phase+'.json')).exists():
             if partial:continue
             raise FileNotFoundError(phase)
@@ -165,6 +166,6 @@ def build(partial=False,restore=False):
         if result:
             payload['datasets'][phase]=result
             s=result['summary'];print(phase,s['observed'],s['all']['wins'],s['all']['cache_rate'])
-    assert partial or len(payload['datasets'])==2
+    assert partial or list(payload['datasets'])==phases
     save(DOC/'study.json',payload)
-if __name__=='__main__':build('--partial' in sys.argv,'--reuse' in sys.argv)
+if __name__=='__main__':build('--partial' in sys.argv,'--reuse' in sys.argv,'--calibration-only' in sys.argv)

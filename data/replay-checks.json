@@ -1,0 +1,38 @@
+{
+  "method": "report/replay.sh",
+  "included_in_policy_counts": false,
+  "selected_examples": [
+    {
+      "id": "Heat-P01-A",
+      "native_commands": 89,
+      "physics_snapshots": 90,
+      "channel_arrays": 630,
+      "success": 1,
+      "exact": true
+    },
+    {
+      "id": "M3L-P01-C",
+      "native_commands": 56,
+      "physics_snapshots": 57,
+      "channel_arrays": 16,
+      "success": 1,
+      "exact": true
+    },
+    {
+      "id": "O1-P01-B",
+      "native_commands": 185,
+      "physics_snapshots": 186,
+      "channel_arrays": 744,
+      "success": 0,
+      "exact": true
+    },
+    {
+      "id": "T3-P01-E",
+      "native_commands": 80,
+      "physics_snapshots": 81,
+      "channel_arrays": 32,
+      "success": 1,
+      "exact": true
+    }
+  ]
+}

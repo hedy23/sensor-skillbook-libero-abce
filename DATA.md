@@ -65,7 +65,11 @@ bash report/replay.sh T3-P01-E
 
 재생에는 [키트 설치](METHODS.md)가 필요하다. 모델을 호출하지 않는다. 새 환경에서 처음부터 저장한 명령을 실행하고 모든 제어 경계의 물리 상태, 요청별 채널 배열, 최종 성공 여부를 대조한다. 환경, 렌더러와 버전이 다르면 픽셀 단위 비교가 실패할 수 있다.
 
+[별도로 재생한 표본](data/replay-checks.json)에는 각 관측 방식의 예와 원래 실패한 시행도 포함한다. `native_commands`는 실행한 제어 명령 수, `physics_snapshots`는 초기 상태와 모든 제어 경계의 수, `channel_arrays`는 실제 반환된 개별 센서 배열의 수다. `exact`는 저장한 값과 재생한 값의 일치 여부이고, `success`는 해당 과제의 성공 여부다. 이 재생은 실험 횟수에서 제외했다.
+
 ## 결과 페이지 다시 만들기
+
+결과 파일이 공개된 뒤에는 Python 3.11 이상에서 `python -B report/check_public.py`를 실행한다. 별도 패키지나 모델 계정 없이 CSV에서 입력 이미지 수와 응답 수, 동작 수, 시작 조건별 성패, 한도, 성공률과 캐시 비율을 다시 계산해 페이지 자료와 대조한다. 동영상의 SHA-256도 확인한다. ZIP을 모두 내려받았다면 `--archives releases`로 묶음별 해시를 확인할 수 있다. `python -B report/figures.py`는 이 검사를 통과하면 결과 표를 사용해 README 도표를 다시 그린다. 원본 시뮬레이션까지 점검할 때는 아래 절차를 사용한다.
 
 Python 3.12, NumPy, Tk를 사용할 수 있는 호스트에서 저장소 루트로 이동한다. 원본 전체를 풀었다면 아래 순서대로 실행한다. 로컬에서 일부 기록만 읽어 볼 때는 `verify.py`에서 `--strict`를 빼고 `export.py --partial`을 사용한다. 각 단계의 복원 자료는 기존 그래프와 CSV에 덮어쓰므로 별도의 작업 사본이 편리하다.
 
@@ -77,5 +81,7 @@ python -B report/export.py
 python -B report/gallery.py "$S_HOME/Bench-Kit"
 python -B report/preview.py
 ```
+
+기준 측정만 별도로 복원할 때는 본실험 검사를 생략하고 `python -B report/export.py --calibration-only`를 사용한다. `gallery.py`는 방금 내보낸 단계만 읽는다. 영상 전체를 디코딩할 때는 ffprobe가 설치된 환경에서 `python -B report/media_audit.py calibration`과 `python -B report/media_audit.py main`을 각각 실행한다. 검산 목록은 단계별 `media.csv`에 저장된다. `python -B report/release_data.py calibration`과 `python -B report/release_data.py main`은 시행 단위로 원본을 보존해 과제별 ZIP과 `archives.csv`를 만든다.
 
 웹 페이지는 [로컬 미리보기](http://127.0.0.1:8816/)에서 확인한다. 보고서의 실제 관측 예시는 각 과제 첫 번째 A 시행에서 뽑는다. 초기 시점 이후 전체 7종을 받은 모델 응답 직전 중 한쪽 패드 합력의 최댓값이 가장 큰 구간을 사용한다. 동률은 앞선 시점을 쓴다. 각 시행의 성공 또는 실패는 예시 선택에 사용하지 않는다.

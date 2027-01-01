@@ -66,11 +66,10 @@ def paired_sets(rows):
 
 def bootstrap_draws(scenes,n=10000):
     """Resample layout blocks within each task family, keeping all arms together."""
-    rng=np.random.default_rng(20270102)
     clusters=by(list(range(len(scenes))),lambda i:cluster(scenes[i]['A']))
     keys=list(clusters)
     weights=np.zeros((n,len(keys)),dtype='int16')
-    for family in set(k[0] for k in keys):
+    for family in sorted(set(k[0] for k in keys)):
         idx=[j for j,k in enumerate(keys) if k[0]==family]
         # RNG seed by family so results never depend on Python hash randomisation.
         seed=20270102+sum((j+1)*ord(c) for j,c in enumerate(family))
