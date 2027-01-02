@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="496" viewBox="0 0 1000 496" role="img" aria-labelledby="title desc">
+<title id="title">동작 한도에 따른 성공률</title><desc id="desc">방식별 180회, 총 720회.  같은 실행 기록을 네 한도에서 채점했다.  주 비교는 1.25배다.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="1000" height="496" rx="14" fill="#f6f8f5"/>
+<text x="32" y="50" fill="#133243" font-size="27" font-weight="700" text-anchor="start">동작 한도에 따른 성공률</text>
+<text x="32" y="82" fill="#4b6873" font-size="17" font-weight="400" text-anchor="start">방식별 180회, 총 720회.  같은 실행 기록을 네 한도에서 채점했다.  주 비교는 1.25배다.</text>
+<rect x="599" y="104" width="208" height="336" rx="8" fill="#e1efe9"/>
+<text x="280" y="136" fill="#4b6873" font-size="19" font-weight="700" text-anchor="middle">0.8배</text>
+<text x="34" y="181" fill="#126a78" font-size="24" font-weight="700" text-anchor="start">A</text>
+<text x="67" y="180" fill="#133243" font-size="17" font-weight="500" text-anchor="start">전체 자동</text>
+<text x="194" y="174" fill="#133243" font-size="20" font-weight="700" text-anchor="start">5.0%</text>
+<text x="362" y="174" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">9 / 180</text>
+<rect x="194" y="185" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="194" y="185" width="8.4" height="11" rx="5" fill="#126a78"/>
+<text x="34" y="253" fill="#4965a1" font-size="24" font-weight="700" text-anchor="start">B</text>
+<text x="67" y="252" fill="#133243" font-size="17" font-weight="500" text-anchor="start">고정 4종</text>
+<text x="194" y="246" fill="#133243" font-size="20" font-weight="700" text-anchor="start">11.1%</text>
+<text x="362" y="246" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">20 / 180</text>
+<rect x="194" y="257" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="194" y="257" width="18.67" height="11" rx="5" fill="#4965a1"/>
+<text x="34" y="325" fill="#825495" font-size="24" font-weight="700" text-anchor="start">C</text>
+<text x="67" y="324" fill="#133243" font-size="17" font-weight="500" text-anchor="start">개별 요청</text>
+<text x="194" y="318" fill="#133243" font-size="20" font-weight="700" text-anchor="start">12.8%</text>
+<text x="362" y="318" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">23 / 180</text>
+<rect x="194" y="329" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="194" y="329" width="21.47" height="11" rx="5" fill="#825495"/>
+<text x="34" y="397" fill="#09755b" font-size="24" font-weight="700" text-anchor="start">E</text>
+<text x="67" y="396" fill="#133243" font-size="17" font-weight="500" text-anchor="start">동작 후 선택</text>
+<text x="194" y="390" fill="#133243" font-size="20" font-weight="700" text-anchor="start">5.6%</text>
+<text x="362" y="390" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">10 / 180</text>
+<rect x="194" y="401" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="194" y="401" width="9.33" height="11" rx="5" fill="#09755b"/>
+<text x="492" y="136" fill="#4b6873" font-size="19" font-weight="700" text-anchor="middle">1.0배</text>
+<text x="406" y="174" fill="#133243" font-size="20" font-weight="700" text-anchor="start">30.6%</text>
+<text x="574" y="174" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">55 / 180</text>
+<rect x="406" y="185" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="406" y="185" width="51.33" height="11" rx="5" fill="#126a78"/>
+<text x="406" y="246" fill="#133243" font-size="20" font-weight="700" text-anchor="start">33.3%</text>
+<text x="574" y="246" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">60 / 180</text>
+<rect x="406" y="257" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="406" y="257" width="56.0" height="11" rx="5" fill="#4965a1"/>
+<text x="406" y="318" fill="#133243" font-size="20" font-weight="700" text-anchor="start">31.7%</text>
+<text x="574" y="318" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">57 / 180</text>
+<rect x="406" y="329" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="406" y="329" width="53.2" height="11" rx="5" fill="#825495"/>
+<text x="406" y="390" fill="#133243" font-size="20" font-weight="700" text-anchor="start">31.7%</text>
+<text x="574" y="390" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">57 / 180</text>
+<rect x="406" y="401" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="406" y="401" width="53.2" height="11" rx="5" fill="#09755b"/>
+<text x="704" y="136" fill="#075f55" font-size="19" font-weight="700" text-anchor="middle">1.25배</text>
+<text x="618" y="174" fill="#133243" font-size="20" font-weight="700" text-anchor="start">51.7%</text>
+<text x="786" y="174" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">93 / 180</text>
+<rect x="618" y="185" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="618" y="185" width="86.8" height="11" rx="5" fill="#126a78"/>
+<text x="618" y="246" fill="#133243" font-size="20" font-weight="700" text-anchor="start">55.6%</text>
+<text x="786" y="246" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">100 / 180</text>
+<rect x="618" y="257" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="618" y="257" width="93.33" height="11" rx="5" fill="#4965a1"/>
+<text x="618" y="318" fill="#133243" font-size="20" font-weight="700" text-anchor="start">59.4%</text>
+<text x="786" y="318" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">107 / 180</text>
+<rect x="618" y="329" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="618" y="329" width="99.87" height="11" rx="5" fill="#825495"/>
+<text x="618" y="390" fill="#133243" font-size="20" font-weight="700" text-anchor="start">53.3%</text>
+<text x="786" y="390" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">96 / 180</text>
+<rect x="618" y="401" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="618" y="401" width="89.6" height="11" rx="5" fill="#09755b"/>
+<text x="916" y="136" fill="#4b6873" font-size="19" font-weight="700" text-anchor="middle">1.5배</text>
+<text x="830" y="174" fill="#133243" font-size="20" font-weight="700" text-anchor="start">66.7%</text>
+<text x="998" y="174" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">120 / 180</text>
+<rect x="830" y="185" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="830" y="185" width="112.0" height="11" rx="5" fill="#126a78"/>
+<text x="830" y="246" fill="#133243" font-size="20" font-weight="700" text-anchor="start">66.7%</text>
+<text x="998" y="246" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">120 / 180</text>
+<rect x="830" y="257" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="830" y="257" width="112.0" height="11" rx="5" fill="#4965a1"/>
+<text x="830" y="318" fill="#133243" font-size="20" font-weight="700" text-anchor="start">69.4%</text>
+<text x="998" y="318" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">125 / 180</text>
+<rect x="830" y="329" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="830" y="329" width="116.67" height="11" rx="5" fill="#825495"/>
+<text x="830" y="390" fill="#133243" font-size="20" font-weight="700" text-anchor="start">65.6%</text>
+<text x="998" y="390" fill="#4b6873" font-size="15" font-weight="400" text-anchor="end">118 / 180</text>
+<rect x="830" y="401" width="168" height="11" rx="5" fill="#d5dfdf"/>
+<rect x="830" y="401" width="110.13" height="11" rx="5" fill="#09755b"/>
+<text x="34" y="466" fill="#4b6873" font-size="16" font-weight="400" text-anchor="start">막대의 전체 길이는 100%를 뜻한다.  기준 측정 216회는 제외했다.</text>
+</g>
+</svg>

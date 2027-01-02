@@ -140,6 +140,32 @@ def check_phase(name,section,partial,assetdir=None):
     print(name,len(ep),'episodes',stat['matched'],'matched groups',total['turns'],'calls',total['n'],'commands','wins',[total[x] for x in MULT] if main else total['1.5'])
     return ep
 
+def check_resume(episodes,assetdir=None):
+    """Validate the completed subset at the application update boundary."""
+    import zipfile
+    proof=obj(ROOT/'data/resume.json')
+    change=proof['checkpoint_utc']
+    sealed={k for k,e in episodes.items() if e['finished']<=change}
+    assert len(sealed)==proof['completed']
+    assert sum(int(episodes[k]['turns']) for k in sealed)==proof['responses']
+    assert proof['cli']==obj(ROOT/'data/implementation.json')['cli']
+    assert max(episodes[k]['finished'] for k in sealed)==proof['last_completed_utc']<change<proof['resumed_utc']
+    waiting={k for k,e in episodes.items() if k not in sealed and e['started']<=change}
+    assert sorted(waiting)==proof['waiting_without_responses']
+    for c in csvrows(SITE/'tables/main/calls.csv'):
+        if c['id'] in sealed:assert c['finished']<=change
+        else:assert c['started']>=proof['resumed_utc']
+    if assetdir:
+        hashes={}
+        for row in csvrows(SITE/'tables/main/archives.csv'):
+            with zipfile.ZipFile(assetdir/row['filename']) as archive:
+                for k in row['ids'].split():
+                    if k in sealed:
+                        hashes[k]=hashlib.sha256(archive.read('runs/'+k+'/summary.json')).hexdigest()
+        body=''.join(k+' '+hashes[k]+'\n' for k in sorted(sealed))
+        assert hashlib.sha256(body.encode()).hexdigest()==proof['summaries_sha256']
+    print('verified CLI update boundary',len(sealed),'completed episodes',len(waiting),'waiting')
+
 def check(partial=False,assetdir=None):
     assert __debug__,'Run without -O to enable checks'
     record=obj(SITE/'study.json')
@@ -162,6 +188,7 @@ def check(partial=False,assetdir=None):
         if not partial:
             assert max(x['finished'] for x in pilot.values())<min(x['started'] for x in observed.values())
             assert min(c['started'] for c in csvrows(SITE/'tables/main/calls.csv'))==timing['main_first_request_utc']
+            check_resume(observed,assetdir)
     if not partial:
         expected=set().union(*(set(x['id'] for x in d['runs']) for d in datasets.values()))
         assert expected=={f.stem for f in (SITE/'films').glob('*.mp4')}=={f.stem for f in (SITE/'traces').glob('*.json')}

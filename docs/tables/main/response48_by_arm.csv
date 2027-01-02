@@ -1,0 +1,9 @@
+﻿subset,arm,n,over_48,within_limit,within_limit_by_48,within_limit_after_48,final_success,final_success_after_48,first_48_observe_in_long_trials,first_48_move_in_long_trials
+all,A,180,0,93,93,0,120,0,0,0
+all,B,180,3,100,100,0,120,0,0,144
+all,C,180,58,107,88,19,125,27,1767,1017
+all,E,180,6,96,96,0,118,0,29,259
+O1,A,10,0,2,2,0,4,0,0,0
+O1,B,10,0,1,1,0,1,0,0,0
+O1,C,10,2,5,4,1,6,2,62,34
+O1,E,10,0,4,4,0,4,0,0,0

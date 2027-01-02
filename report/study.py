@@ -141,7 +141,13 @@ def launch(lanes):
     else:save(p,dict(utc=utc(),files=protocol,cli=version,model=MODEL,effort=EFFORT))
     if not phase('calibration',lanes):return
     freeze()
-    save(WORK/'calibration-complete.json',{'finished_utc':utc(),'main_sha256':digest(DATA/'main.json')})
+    # Reopening a study must keep the original calibration-to-main timestamp.
+    marker=WORK/'calibration-complete.json'
+    frozen=digest(DATA/'main.json')
+    if marker.exists():
+        assert read(marker)['main_sha256']==frozen,'changed main allocation'
+    else:
+        save(marker,{'finished_utc':utc(),'main_sha256':frozen})
     if not phase('main',lanes):return
     tick(dict(state='packing',detail='기준 측정 216회와 본실험 720회 완료 · 기록 대조 및 공개 준비'))
 

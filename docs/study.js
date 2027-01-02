@@ -243,6 +243,8 @@ function resources(){
  const paths=[['시행별 요약','episodes.csv'],['모델 호출 기록','calls.csv'],['실제 제어 명령','native_actions.csv'],['과제별 성적','task_summary.csv'],['캐시 통계','cache.csv'],['검산 보고서','audit.json']];
  if(sum.complete)paths.push(['방식별 성적','arm_summary.csv'],...(main?[['짝비교','paired.csv'],['동일 장면별 성패','paired_scenes.csv'],['과제 제외 분석','sensitivity.csv']]:[['1배 기준과 한도','budgets.csv']]),['종료 유형과 관측 수','outcomes.csv'],['센서별 수신과 입력','sensor_use.csv'],['실험대 판정 조건','lab.csv'],['영상 검증 목록','media.csv'],['원본 ZIP 목록과 해시','archives.csv']);
  if(sum.complete)paths.push(['실험대 힘 초과 시점','lab_force.csv']);
+ if(main&&sum.complete)paths.push(['48응답 전후의 동작과 관측','response48.csv'],['48응답 초과 시행 집계','response48_by_arm.csv']);
+ if(main&&sum.complete&&sum.restarts)paths.push(['대화 복구 시점','reconnections.csv'],['복구가 없던 장면 비교','uninterrupted_scenes.csv']);
  const links=paths.map(([label,path])=>[heading()+' · '+label,'tables/'+phase+'/'+path,true]);
  links.push(['실험 방법과 재현 절차',base+'/blob/main/METHODS.md'],['짝비교와 해석 범위',base+'/blob/main/ANALYSIS.md'],['공개 자료 읽는 법',base+'/blob/main/DATA.md'],['판정과 실행 코드',base+'/tree/main/report'],[heading()+' 원본 데이터와 영상',base+'/releases/tag/'+(main?'v1.0':'v0.1-calibration')]);
  $('downloads').innerHTML=links.map(([k,url,dl])=>`<a href="${url}" ${dl?'download':''}>${k}<span>${dl?'↓':'↗'}</span></a>`).join('');

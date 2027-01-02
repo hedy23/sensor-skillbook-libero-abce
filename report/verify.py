@@ -6,7 +6,7 @@ from protocol import *
 from stages import DATA,plans,load_stage
 from session_policy import incremental
 from model_profile import MODEL,EFFORT
-from drive import fingerprint
+from drive import fingerprint,prior
 
 CODE=Path(__file__).resolve().parent
 def sha(x):return hashlib.sha256(x).hexdigest()
@@ -52,8 +52,12 @@ def check_turns(folder,rec,case,cfg,requests):
         body=json.loads(turn['prompt']);assert body['latest_observation']==current
         if reply['block_turn']==1:
             assert body['episode']==m
+            if j:
+                assert body['recovered_history']==[prior(u) for u in turns[max(0,j-10):j]]
+            else:assert 'recovered_history' not in body
             wire=policy+turn['prompt']
         else:
+            assert 'recovered_history' not in body
             assert reply['block_turn']==last_count+1
             wire,images=incremental(turn['prompt'],images)
         last_count=reply['block_turn']

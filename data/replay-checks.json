@@ -3,11 +3,35 @@
   "included_in_policy_counts": false,
   "selected_examples": [
     {
+      "id": "G2-01-E",
+      "native_commands": 415,
+      "physics_snapshots": 416,
+      "channel_arrays": 117,
+      "success": 1,
+      "exact": true
+    },
+    {
       "id": "Heat-P01-A",
       "native_commands": 89,
       "physics_snapshots": 90,
       "channel_arrays": 630,
       "success": 1,
+      "exact": true
+    },
+    {
+      "id": "L2-01-A",
+      "native_commands": 516,
+      "physics_snapshots": 517,
+      "channel_arrays": 3619,
+      "success": 1,
+      "exact": true
+    },
+    {
+      "id": "lab-01-B",
+      "native_commands": 771,
+      "physics_snapshots": 772,
+      "channel_arrays": 3088,
+      "success": 0,
       "exact": true
     },
     {
@@ -19,10 +43,26 @@
       "exact": true
     },
     {
+      "id": "M3L-01-C",
+      "native_commands": 76,
+      "physics_snapshots": 77,
+      "channel_arrays": 28,
+      "success": 1,
+      "exact": true
+    },
+    {
       "id": "M3L-P01-C",
       "native_commands": 56,
       "physics_snapshots": 57,
       "channel_arrays": 16,
+      "success": 1,
+      "exact": true
+    },
+    {
+      "id": "O1-01-C",
+      "native_commands": 209,
+      "physics_snapshots": 210,
+      "channel_arrays": 35,
       "success": 1,
       "exact": true
     },

@@ -1,38 +1,90 @@
-# Sensor Skillbook · 18개 조작 과제와 네 가지 관측 방식
+# Sensor Skillbook · 18개 로봇 조작 과제에서 센서를 받는 네 가지 방식
 
-*Paired evaluation of sensor delivery strategies under shared motion budgets*
+*Paired evaluation of sensor delivery strategies under shared motion budgets · GPT-6.3 Astra Ultra · 2027년 1월 2일*
 
-[**영상 216개와 실제 센서 보기**](https://hedy23.github.io/sensor-skillbook-libero-abce/?phase=calibration) · [원본 ZIP](https://github.com/hedy23/sensor-skillbook-libero-abce/releases/tag/v0.1-calibration) · [실험 방법](METHODS.md) · [분석 계획](ANALYSIS.md) · [자료 해설](DATA.md)
+[**영상과 실제 센서 기록 보기**](https://hedy23.github.io/sensor-skillbook-libero-abce/?phase=main&limit=1.25) · [본실험 원본 720회](https://github.com/hedy23/sensor-skillbook-libero-abce/releases/tag/v1.0) · [기준 측정 원본 216회](https://github.com/hedy23/sensor-skillbook-libero-abce/releases/tag/v0.1-calibration) · [실험 방법](METHODS.md) · [분석 계획](ANALYSIS.md) · [데이터 안내](DATA.md)
 
-**기준 측정 216회 완료 · 본실험 720회 진행 중**
+**같은 동작 한도에서 본실험 720회 중 396회(55.0%)가 성공했다.** 센서를 하나씩 요청하는 C가 107/180회로 가장 많이 성공했다. 고정된 네 종류를 받는 B는 100/180회였다. 두 방식은 LIBERO에서 고른 15개 과제에서 각각 93/150회로 동률이었다. 7건 차이는 추가 과제 세 개에서 나왔다. 여섯 쌍의 주 비교에서 통계적으로 유의한 차이는 확인되지 않았다.
 
-로봇이 모든 센서를 자동으로 받을 때와 필요한 센서를 직접 고를 때, 같은 수의 제어 명령으로 얼마나 자주 과제를 끝낼까? [이전 SO-101 연구](https://github.com/hedy23/so101-keypose-sensing-hard)에서 관측에 쓰는 모델 호출도 제한에 포함했다. 이번에는 로봇의 제어 명령 수를 제한하고 관측 요청과 모델 호출은 따로 센다.
+조원 [jhyeong687](https://github.com/jhyeong687)이 제작한 [Sensor Skillbook Benchmarks](https://jhyeong687.github.io/sensor-skillbook-benchmarks/)를 참고해 실험했다. [Bench-Kit v5.3.0](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.3.0)의 시뮬레이터, 센서 인터페이스와 종료 판정을 사용했다. 이번 연구에서 모델 제어기와 공통 시작 조건, 동작 한도 결정 절차, 분석과 재생 화면을 추가했다. 결과의 적용 범위는 이 모델과 선정한 시뮬레이션 과제다. LIBERO 전체의 표준 점수 또는 실제 로봇 성능으로 일반화하기 어렵다.
 
-이 실험은 조원 [jhyeong687](https://github.com/jhyeong687)이 만든 [Sensor Skillbook Benchmarks](https://jhyeong687.github.io/sensor-skillbook-benchmarks/)를 참고하고 [Bench-Kit v5.3.0](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.3.0)의 시뮬레이터, 센서 인터페이스와 종료 판정을 사용했다. 이번 연구에서 추가한 부분은 모델 제어기, 짝지은 시작 조건, 기준 측정, 동작 한도 및 통계 분석이다.
+## 어떤 방식이 언제 성공했나
 
-| 구분 | 시작 조건 | 실행 수 | 용도 |
-| --- | ---: | ---: | --- |
-| 기준 측정 | 과제당 3개 × 18 | 216 | 공통 동작 수 결정 |
-| 본실험 | 과제당 10개 × 18 | 720 | 네 방식의 성공률과 관측 비용 비교 |
+시작 조건 180개를 네 방식이 공유했다. 각 방식은 과제별 10회씩 총 180회다. 최대 1.5배까지 한 번 실행하고, 같은 기록에서 완료 선언과 물리 판정이 각 한도 안에 충족됐는지 확인했다. 2,880개 판정이 720개 궤적에서 나온다. 주 비교는 본실험 시작 전에 1.25배로 정했다.
 
-네 방식에 같은 초기 상태를 배정한다. A는 7종을 자동으로 받고, B는 고정 4종만 자동으로 받는다. C는 한 번에 한 종류씩 요청한다. E는 C처럼 요청하거나 목표 자세를 지정하면서 끝에 받을 센서를 고른다. 한 에피소드에서 제어 명령이 몇 행 쓰였는지 기록하고 같은 궤적에서 0.8배, 1.0배, 1.25배, 1.5배 이내에 성공했는지 평가한다. 주 비교 한도는 1.25배다.
+| 센서 전달 방식 | 0.8배 | 1.0배 | **1.25배** | 1.5배 |
+| --- | ---: | ---: | ---: | ---: |
+| A · 전체 7종 자동 | 9 (5.0%) | 55 (30.6%) | **93 (51.7%)** | 120 (66.7%) |
+| B · 고정 4종 자동 | 20 (11.1%) | 60 (33.3%) | **100 (55.6%)** | 120 (66.7%) |
+| C · 정지 중 하나씩 요청 | 23 (12.8%) | 57 (31.7%) | **107 (59.4%)** | 125 (69.4%) |
+| E · 정지 중 요청 또는 이동 끝에 선택 | 10 (5.6%) | 57 (31.7%) | **96 (53.3%)** | 118 (65.6%) |
+| 전체 | 62 (8.6%) | 229 (31.8%) | **396 (55.0%)** | 483 (67.1%) |
 
-## 1배는 어떻게 정했나
+![동작 한도에 따른 센서 방식별 성공률](docs/success.svg)
 
-과제마다 12회 중 성공한 시행의 동작 수를 모아 중앙값을 구했다. 그 값을 네 방식에 공통으로 쓴다. 기준 측정에서 216회 중 150회(69.4%)가 성공했다. 네 방식의 초기 상태는 54개 조건에서 모두 일치했다. 본실험 성적은 측정이 끝나고 검산한 뒤 공개한다.
+1.25배에서 네 방식이 모두 성공한 장면은 38개, 모두 실패한 장면은 27개였다. **115개 장면에서는 방식에 따라 성패가 갈렸다.** 0.8배에서는 131개 장면에서 전부 실패했다. 1.25배를 넘겨 1.5배까지 이어간 뒤 성공한 실행은 87회였다. [한도별 장면 분포](docs/tables/main/scene_counts.csv) · [시행별 종료 유형](docs/tables/main/outcomes.csv)
 
-![과제별 1배 기준과 네 동작 한도](docs/limits.svg)
+![18개 과제별 성공 횟수와 관측 방식 비교](docs/tasks.svg)
 
-- **G1 · G2** 과제는 각각 12건 중 두 건이 성공했다. 적은 표본에 의존하는 기준이다. [기준 측정 표](docs/tables/calibration/budgets.csv)에 시작 조건을 하나씩 빼면 기준이 어떻게 변하는지도 기록했다.
-- **lab**은 12회 모두 키트의 200ms 평균 힘 12 N 제한을 넘었다. 11회는 가열 종료와 확인 누름 조건을 충족했다. 공식 성공은 0회이므로 사전 규칙에 따라 조원 키트의 외부 참조 514동작을 1배로 쓴다. [힘 초과 시점](docs/tables/calibration/lab_force.csv)과 [공통 그리퍼 제어 방식의 한계](DATA.md)를 함께 확인할 수 있다.
-- [확정한 동작 한도와 본실험 배정표](data/main.json)를 기준으로 720회를 진행한다. [확정 기록](data/freeze.json)에서 기준 측정의 마지막 시각, 한도를 고정한 시각, 본실험 첫 모델 요청의 순서를 확인할 수 있다. 주 비교에서 lab을 뺀 결과도 별도로 제시한다.
+- **와인병 거치(G4)**에서 B가 9/10회, A가 2/10회 성공했다. **핀 끼우기(M3L)**에서는 A가 8/10회, B가 1/10회 성공했다. A와 B는 정보량과 센서 구성이 함께 달라진다. 이 결과로 센서 개수만의 효과를 분리하기 어렵다.
+- **B와 C의 7건 차이**를 과제 묶음별로 보면 LIBERO 15개에서 93 대 93, 따뜻한 그릇 찾기에서 6 대 8, 실험대에서 0 대 0, 핀 끼우기에서 1 대 6이었다. 과제별·방식별 표본은 10개이므로 개별 과제의 순위는 탐색적으로 본다. [과제별 성적](docs/tables/main/task_summary.csv) · [과제 집합을 바꾼 분석](docs/tables/main/sensitivity.csv)
 
-## 기준 측정 원본
+## 같은 장면끼리 비교하면
 
-한국 시각 2027-01-02 01:25 ~ 2027-01-02 05:28에 기록했다. [모델 응답 5,186건](docs/tables/calibration/calls.csv)과 [제어 명령 39,841행](docs/tables/calibration/native_actions.csv)을 대조했다. 전체 입력 토큰 중 90.4%가 캐시에서 처리됐다. 이 비율만으로 캐시가 성공률이나 응답 시간에 끼친 영향을 추정할 수 없다.
+차이는 왼쪽 성공률에서 오른쪽 성공률을 뺀 값이다. 두 방식이 같은 장면에서 함께 성공했거나 함께 실패하면 차이에 기여하지 않는다. B와 C는 68개 조건에서 모두 성공했고 41개에서는 모두 실패했다.
 
-[같은 장면에서 4개 방식 재생](https://hedy23.github.io/sensor-skillbook-libero-abce/?phase=calibration&task=T3&rep=1&arm=E#compare) · [센서 7종의 실제 예시](https://hedy23.github.io/sensor-skillbook-libero-abce/sensors.html?phase=calibration&task=Heat) · [시행별 표](docs/tables/calibration/episodes.csv) · [압축 파일 색인](docs/tables/calibration/archives.csv) · [별도 재생 점검](data/replay-checks.json)
+| 비교 | 왼쪽만 성공 | 오른쪽만 성공 | 차이(%p) | 개별 95% 구간(%p) | Holm 보정 p |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A − B | 33 | 40 | −3.9 | −12.8 ~ +5.0 | 1.000 |
+| A − C | 28 | 42 | −7.8 | −17.0 ~ +1.7 | 0.813 |
+| A − E | 25 | 28 | −1.7 | −10.0 ~ +6.7 | 1.000 |
+| B − C | 32 | 39 | −3.9 | −12.1 ~ +4.0 | 1.000 |
+| B − E | 32 | 28 | +2.2 | −5.5 ~ +9.8 | 1.000 |
+| C − E | 31 | 20 | +6.1 | −1.1 ~ +13.7 | 0.846 |
 
-이 저장소는 LIBERO에서 고른 15개 과제에 온도 대조, 가상 실험대, 핀 삽입을 더한 별도 연구다. LIBERO 전체의 표준 점수나 실제 로봇의 성능으로 해석할 수 없다. 기준 측정의 결과는 본실험 성공률에 합치지 않는다.
+동일한 배치나 시드를 공유한 조건을 묶어 148개 단위로 분석했다. 주 비교 여섯 쌍에 양측 부호 반전 검정과 Holm 보정을 적용했다. 구간은 과제 계열 안에서 묶음 단위로 10,000회 복원추출해 계산했다. 각 구간에 0이 포함된다. 표본에서 차이를 확정하지 못했으며 동등성을 입증한 것도 아니다. [장면별 원표](docs/tables/main/paired_scenes.csv) · [짝 비교와 계산값](docs/tables/main/paired.csv)
 
-[실험 규칙](report/stages.py) · [모델 공통 지시문](report/policy.txt) · [제어기](report/runner.py) · [기록 검산](report/verify.py)
+## 무엇을 아꼈나
+
+평균은 실패와 한도 이후의 실행을 포함한 전체 기록에서 구했다. 동작 수는 로봇에 보낸 제어 명령 행 수다. 한 번의 모델 응답으로 여러 행을 실행할 수 있고 센서만 요청하면 시뮬레이터는 멈춰 있다.
+
+| 방식 | 동작 수 | 모델 응답 | 정지 중 관측 요청 | 센서 원본 | 응답 대기 합 | 입력 토큰 | 미적중 입력 | 캐시 적중률 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 197.0 | 17.0 | 0 | 78.75 MB | 190.8초 | 325,973 | 36,319 | 88.9% |
+| B | 194.9 | 17.5 | 0 | 32.79 MB | 201.9초 | 254,283 | 27,561 | 89.2% |
+| C | 191.7 | 43.7 | 26.7 | 1.73 MB | 306.3초 | 530,051 | 29,713 | 94.4% |
+| E | 192.5 | 21.3 | 3.8 | 4.15 MB | 209.5초 | 286,265 | 30,702 | 89.3% |
+
+C는 센서 원본을 가장 적게 받았지만 모델 응답이 가장 많았다. E는 이동 마지막에 필요한 센서들을 함께 받을 수 있어 C에 비해 별도 요청이 평균 22.9회 적었다. B는 평균 미적중 입력 토큰이 가장 적었다. A와 B는 시뮬레이터가 매 제어 행마다 센서를 반환하고 모델은 이동 끝의 최신 관측을 본다. 따라서 센서 전송량과 모델에 실제로 들어간 정보량을 따로 봐야 한다.
+
+전체 입력 251,382,891토큰 중 229,009,850토큰(91.1%)이 캐시에 적중했다. 네 방식 모두 같은 캐시 전략을 썼다. 이 기록만으로 캐시가 지연이나 성공률을 얼마나 바꿨는지 알 수 없다. [방식별 집계](docs/tables/main/arm_summary.csv) · [센서별 수신과 표시](docs/tables/main/sensor_use.csv) · [캐시 통계](docs/tables/main/cache.csv)
+
+## 48번째 응답에서 끊었다면
+
+[이전 SO-101 고난도 실험](https://github.com/hedy23/so101-keypose-sensing-hard)에서 수프 캔 과제는 개별 관측도 48회 응답 한도에 포함했다. 이번에는 실제 동작만 한도에서 차감했다. 비교를 위해 이번 기록에서 48번째 응답까지 완료한 성공 건수를 따로 셌다.
+
+| 1.25배 기준 | A | B | C | E |
+| --- | ---: | ---: | ---: | ---: |
+| 48번째 응답까지 완료 | 93 | 100 | 88 | 96 |
+| 그 뒤 완료 | 0 | 0 | 19 | 0 |
+| 전체 성공 | 93 | 100 | 107 | 96 |
+
+[수프 캔 O1-01-C 영상과 명령](https://hedy23.github.io/sensor-skillbook-libero-abce/?phase=main&task=O1&rep=1&arm=C&limit=1.25#compare)에서 C의 첫 48회는 관측 32회와 이동 지시 16회였다. 제어 명령은 198행이었다. 이후 관측 3회, 이동 지시 2회, 완료 선언을 거쳐 54번째 응답에서 209동작으로 성공했다. 주 한도는 259동작이다.
+
+이 집계는 이미 실행한 기록을 응답 순서로 잘라 본 사후 분석이다. 모델이 처음부터 48회 제한을 알고 행동했을 때의 결과나 이전 과제에서 발생한 실패의 원인을 추정할 수는 없다. [시행별 기록](docs/tables/main/response48.csv) · [방식별 집계](docs/tables/main/response48_by_arm.csv)
+
+## 1배 기준과 해석의 한계
+
+한국 시각 2027년 1월 2일 01:25부터 05:28까지 기준 측정 216회를 진행했다. 별도 시작 조건 54개에서 150회 성공했고 모델 응답 5,186건, 제어 명령 39,841행을 기록했다. 과제마다 네 방식의 성공 길이를 모아 중앙값을 구했다. 각 배수를 곱한 후 올림한 값을 네 방식에 공통 적용했다. [확정한 배정과 한도](data/main.json) · [본실험 전 확정 기록](data/freeze.json) · [기준 측정 상세표](docs/tables/calibration/budgets.csv)
+
+![과제별 기준 측정과 공통 동작 한도](docs/limits.svg)
+
+- G1과 G2는 기준 측정 성공이 각각 2/12회였다. 기준값이 소수의 성공에 의존한다.
+- 실험대(lab)는 기준 측정에서 0/12회여서 사전 규칙에 따라 키트의 514동작을 사용했다. 본실험도 0/40회다. 가열 종료와 확인 조건을 채운 33회를 포함해 40회 모두 200ms 평균 힘 12 N 한도를 넘었다. 공통 그리퍼 제어기와 키트 시연의 유지 명령이 달라 센서 전략의 영향과 구분하기 어렵다. 실험대를 제외하면 A 54.7%, B 58.8%, C 62.9%, E 56.5%다. [힘 초과 기록](docs/tables/main/lab_force.csv) · [제어기 한계](DATA.md)
+- 본실험은 05:28부터 20:13까지 진행했다. 실행기 재시작 때 [먼저 완료한 350회](data/resume.json)를 유지했다. 통신 오류로 대화를 복구한 [두 실행](docs/tables/main/reconnections.csv)은 모두 주 한도를 지난 뒤였다. 같은 궤적을 이어 갔으며 두 조건 전체를 제외해도 [성공률 순서](docs/tables/main/uninterrupted_scenes.csv)는 같았다.
+
+## 원본과 재현
+
+본실험 180개 시작 조건에서 네 방식의 초기 상태를 대조했다. [모델 응답 17,908건](docs/tables/main/calls.csv), [제어 명령 139,696행](docs/tables/main/native_actions.csv), [시뮬레이션 영상 720개](docs/tables/main/media.csv)를 검산했다. 실패도 포함했다. 별도 [물리 재생 점검 10건](data/replay-checks.json)은 실행 횟수에서 제외했다.
+
+[본실험 ZIP 색인과 SHA-256](docs/tables/main/archives.csv) · [기준 측정 ZIP 색인](docs/tables/calibration/archives.csv) · [센서 7종 예시](https://hedy23.github.io/sensor-skillbook-libero-abce/sensors.html?phase=main&task=Heat) · [제어기](report/runner.py) · [모델 지시문](report/policy.txt) · [원본 검증](report/verify.py) · [공개 자료 검증](report/check_public.py)
